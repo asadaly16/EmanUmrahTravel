@@ -1,0 +1,209 @@
+<%- include('partials/header') %>
+
+<section class="hero" <% if (s.heroImage) { %>style="--hero-img:url('<%= s.heroImage %>')"<% } %>>
+  <canvas class="stars-canvas" aria-hidden="true"></canvas>
+  <div class="hero__aurora" aria-hidden="true"></div>
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="arabic reveal"><%= s.heroArabic %></p>
+      <h1 class="hero__title reveal"><%= s.heroTitle %></h1>
+      <p class="hero__sub reveal"><%= s.heroSubtitle %></p>
+      <div class="hero__btns reveal">
+        <a href="/umrah-packages" class="btn btn--gold btn--3d btn--lg">Explore <%= total %> Packages</a>
+        <a href="<%= h.wa(s, 'Assalamu alaikum, I need help choosing an Umrah package.') %>" class="btn btn--glass btn--3d btn--lg" target="_blank" rel="noopener"><%- include('partials/icon', { n: 'wa' }) %> WhatsApp</a>
+      </div>
+      <ul class="hero__chips reveal">
+        <li>✈ Flights &amp; Visa</li><li>🕋 Haram-close hotels</li><li>🇨🇦 Canada departures</li><li>👨‍👩‍👧 Families &amp; groups</li>
+      </ul>
+    </div>
+
+    <div class="scene" aria-hidden="true">
+      <div class="scene__arch"></div>
+      <div class="scene__stage" data-parallax>
+        <div class="orbit"><div class="orbit__plane"><%- include('partials/icon', { n: 'plane' }) %></div></div>
+        <div class="kaaba">
+          <div class="kaaba__face f-front"><i class="band"></i><i class="door"></i></div>
+          <div class="kaaba__face f-back"><i class="band"></i></div>
+          <div class="kaaba__face f-left"><i class="band"></i></div>
+          <div class="kaaba__face f-right"><i class="band"></i></div>
+          <div class="kaaba__face f-top"></div>
+          <div class="kaaba__shadow"></div>
+        </div>
+        <div class="minaret m1"><span></span></div>
+        <div class="minaret m2"><span></span></div>
+        <div class="dome3d"></div>
+        <div class="ring ring--1"></div><div class="ring ring--2"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap hero__form">
+    <%- include('partials/quote-form', { formTitle: 'Get your Umrah price in minutes', pkg: null }) %>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap trust__grid">
+    <% for (const b of h.lines(s.trustBadges)) { const [ic, t, d] = b.split('|'); %>
+    <div class="trust__item reveal"><span class="trust__ic"><%= ic %></span><div><b><%= t %></b><small><%= d %></small></div></div>
+    <% } %>
+  </div>
+</section>
+
+<nav class="jump wrap" aria-label="Jump to">
+  <a href="#tiers" class="link3d"><span data-text="By Hotel">By Hotel</span></a>
+  <a href="#featured" class="link3d"><span data-text="Featured">Featured</span></a>
+  <a href="#group" class="link3d"><span data-text="Group Tours">Group Tours</span></a>
+  <a href="#cities" class="link3d"><span data-text="By City">By City</span></a>
+  <% if (ramadan.length) { %><a href="#ramadan" class="link3d"><span data-text="Ramadan">Ramadan</span></a><% } %>
+  <a href="#faq" class="link3d"><span data-text="FAQ">FAQ</span></a>
+</nav>
+
+<section class="section" id="tiers">
+  <div class="wrap">
+    <header class="sec-head reveal"><span class="eyebrow">Choose your comfort</span><h2>Umrah Packages by Hotel Category</h2><p>Every tier includes return flights, Umrah visa, hotels and transport. Hover a card to flip it.</p></header>
+    <div class="tiers">
+      <% const tierInfo = { '3': ['Economy', 'Great-value hotels within walking or shuttle distance of the Haram.'], '4': ['Deluxe', 'Comfortable branded hotels closer to Masjid al-Haram and Masjid an-Nabawi.'], '5': ['Luxury', 'Premium hotels steps from the Haramain — the closest you can stay.'] }; %>
+      <% for (const t of tiers) { %>
+      <a class="flip reveal" href="/umrah-packages?stars=<%= t.n %>">
+        <div class="flip__in">
+          <div class="flip__front tier--<%= t.n %>">
+            <div class="tier__stars"><%= '★'.repeat(Number(t.n)) %></div>
+            <h3><%= t.n %>-Star Umrah</h3>
+            <p class="tier__name"><%= tierInfo[t.n][0] %></p>
+            <p class="tier__from">from <b><%= h.money(t.from) %></b> pp</p>
+            <span class="tier__count"><%= t.list.length %> packages</span>
+          </div>
+          <div class="flip__back">
+            <p><%= tierInfo[t.n][1] %></p>
+            <ul><li>5, 7, 10 &amp; 14 nights</li><li>Quad, triple or double rooms</li><li>All major Canadian cities</li></ul>
+            <span class="btn btn--gold btn--3d">See <%= t.n %>★ packages →</span>
+          </div>
+        </div>
+      </a>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ivory" id="featured">
+  <div class="wrap">
+    <header class="sec-head sec-head--row reveal">
+      <div><span class="eyebrow">Hand-picked</span><h2>Featured Umrah Packages</h2></div>
+      <div class="slider-ctrl"><button class="sbtn" data-slide="featured-track" data-dir="-1" aria-label="Previous">‹</button><button class="sbtn" data-slide="featured-track" data-dir="1" aria-label="Next">›</button><a href="/umrah-packages" class="btn btn--navy btn--3d btn--sm">View all</a></div>
+    </header>
+    <div class="track" id="featured-track">
+      <% for (const p of featured.filter(x => x.category === 'umrah')) { %><%- include('partials/card', { p }) %><% } %>
+    </div>
+  </div>
+</section>
+
+<% if (group.length) { %>
+<section class="section section--navy" id="group">
+  <canvas class="stars-canvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header class="sec-head sec-head--row reveal">
+      <div><span class="eyebrow">Travel together</span><h2>Guided Group Umrah Tours</h2><p>Scheduled departures from Toronto with a qualified Imam, Haramain train and complimentary Ihram &amp; Zamzam.</p></div>
+      <div class="slider-ctrl"><button class="sbtn" data-slide="group-track" data-dir="-1" aria-label="Previous">‹</button><button class="sbtn" data-slide="group-track" data-dir="1" aria-label="Next">›</button><a href="/umrah-packages?category=group" class="btn btn--gold btn--3d btn--sm">All tours</a></div>
+    </header>
+    <div class="track" id="group-track">
+      <% for (const p of group) { %><%- include('partials/card', { p }) %><% } %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section" id="cities">
+  <div class="wrap">
+    <header class="sec-head reveal"><span class="eyebrow">Departures across Canada</span><h2>Umrah Packages by City</h2></header>
+    <div class="cities">
+      <% for (const c of cityStats) { %>
+      <a class="city tilt reveal" data-tilt href="/umrah-packages/<%= c.slug %>">
+        <span class="city__name"><%= c.name %></span>
+        <span class="city__air"><%= c.airport %></span>
+        <% if (c.from) { %><span class="city__from">from <b><%= h.money(c.from) %></b></span><% } %>
+        <span class="city__count"><%= c.count %> packages →</span>
+        <span class="card__glare"></span>
+      </a>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap stats__grid">
+    <% for (const st of h.lines(s.stats)) { const [v, l] = st.split('|'); %>
+    <div class="stat reveal"><b data-count="<%= v %>"><%= v %></b><span><%= l %></span></div>
+    <% } %>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="wrap">
+    <header class="sec-head reveal"><span class="eyebrow">Why <%= s.siteName %></span><h2>Your Umrah, Handled with Care</h2></header>
+    <div class="features">
+      <% for (const f of features) { %>
+      <div class="feature tilt reveal" data-tilt><span class="feature__ic"><%= f.icon %></span><h3><%= f.title %></h3><p><%= f.text %></p><span class="card__glare"></span></div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<% if (ramadan.length) { %>
+<section class="section section--ivory" id="ramadan">
+  <div class="wrap">
+    <header class="sec-head sec-head--row reveal">
+      <div><span class="eyebrow">The blessed month</span><h2>Ramadan Umrah Packages</h2></div>
+      <a href="/umrah-packages?category=ramadan" class="btn btn--navy btn--3d btn--sm">View all</a>
+    </header>
+    <div class="track"><% for (const p of ramadan) { %><%- include('partials/card', { p }) %><% } %></div>
+  </div>
+</section>
+<% } %>
+
+<section class="section section--navy reviews">
+  <div class="wrap">
+    <header class="sec-head reveal"><span class="eyebrow">Pilgrim stories</span><h2>What Our Pilgrims Say</h2></header>
+    <% if (testimonials.length) { %>
+    <div class="track">
+      <% for (const t of testimonials) { %>
+      <figure class="review tilt reveal" data-tilt>
+        <div class="review__stars"><%= '★'.repeat(Number(t.rating || 5)) %></div>
+        <blockquote>“<%= t.text %>”</blockquote>
+        <figcaption><b><%= t.name %></b><% if (t.city) { %> · <%= t.city %><% } %><% if (t.source) { %><small>via <%= t.source %></small><% } %></figcaption>
+      </figure>
+      <% } %>
+    </div>
+    <% } %>
+    <div class="review-cta reveal">
+      <% if (s.trustpilot) { %><a class="rev rev--tp rev--lg" href="<%= s.trustpilot %>" target="_blank" rel="noopener"><b>★</b> Read our reviews on Trustpilot<small>Travelled with us? Share your experience</small></a><% } %>
+      <% if (s.google) { %><a class="rev rev--g rev--lg" href="<%= s.google %>" target="_blank" rel="noopener"><b>G</b> See us on Google<small>Reviews, location &amp; hours</small></a><% } %>
+    </div>
+  </div>
+</section>
+
+<% if (posts.length) { %>
+<section class="section">
+  <div class="wrap">
+    <header class="sec-head sec-head--row reveal"><div><span class="eyebrow">Prepare well</span><h2>Umrah Guides</h2></div><a href="/blog" class="btn btn--navy btn--3d btn--sm">All guides</a></header>
+    <div class="posts">
+      <% for (const p of posts) { %>
+      <a class="post-card tilt reveal" data-tilt href="/blog/<%= p.slug %>">
+        <div class="post-card__media"><% if (p.image) { %><img src="<%= p.image %>" alt="<%= p.title %>" loading="lazy"><% } else { %><%- include('partials/art', { variant: 'dome' }) %><% } %></div>
+        <div class="post-card__body"><small><%= p.date %></small><h3><%= p.title %></h3><p><%= p.excerpt %></p><span class="more">Read guide →</span></div>
+      </a>
+      <% } %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section section--ivory" id="faq">
+  <div class="wrap wrap--narrow">
+    <header class="sec-head reveal"><span class="eyebrow">Questions</span><h2>Frequently Asked Questions</h2></header>
+    <%- include('partials/faq', { faqs }) %>
+  </div>
+</section>
+
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

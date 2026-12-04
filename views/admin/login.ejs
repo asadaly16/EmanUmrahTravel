@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Admin login · <%= s.siteName %></title><link rel="stylesheet" href="/css/admin.css?v=1"><link rel="icon" href="/img/favicon.svg"></head>
+<body class="a-login-body">
+<form class="a-login" method="post" action="/admin/login">
+  <img src="<%= s.logo %>" alt="<%= s.siteName %>">
+  <h1>Admin Panel</h1>
+  <% if (error) { %><p class="a-err"><%= error %></p><% } %>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label>Username<input name="username" autocomplete="username" required autofocus></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="a-btn a-btn--gold">Log in</button>
+  <a href="/">← Back to website</a>
+</form>
+</body></html>

@@ -1,0 +1,15 @@
+<%- include('_top', { title: 'Media library' }) %>
+<form method="post" action="/admin/media" enctype="multipart/form-data" class="a-panel a-upload">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <input type="file" name="files" multiple accept="image/*"><button class="a-btn a-btn--gold">Upload images</button>
+  <p class="muted">JPG, PNG, WebP, SVG — max <%= maxMb %> MB each. Tip: compress photos to under 300 KB for fast loading (better SEO).</p>
+</form>
+<div class="a-media">
+<% for (const f of files) { %>
+  <figure><img src="<%= f.url %>" alt="" loading="lazy"><figcaption><code><%= f.url %></code><span><%= Math.round(f.size / 1024) %> KB</span>
+  <button type="button" class="a-btn a-btn--sm" data-copy="<%= f.url %>">Copy URL</button>
+  <form method="post" action="/admin/media/delete" data-confirm="Delete this file?"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="name" value="<%= f.name %>"><input type="hidden" name="url" value="<%= f.url %>"><button class="a-btn a-btn--sm a-btn--danger">Delete</button></form></figcaption></figure>
+<% } %>
+<% if (!files.length) { %><p class="muted">No uploads yet.</p><% } %>
+</div>
+<%- include('_bottom') %>

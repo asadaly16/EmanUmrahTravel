@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+<section class="phero"><canvas class="stars-canvas" aria-hidden="true"></canvas><div class="wrap"><%- include('partials/crumbs', { crumbs: [['Home', '/'], ['Contact', '/contact']] }) %><h1>Get a Free Umrah Quote</h1><p class="phero__intro">Tell us your city, dates and number of travellers — a consultant will reply with options, usually within the hour.</p></div></section>
+<section class="section section--tight"><div class="wrap contact">
+  <div>
+    <% if (sent) { %><div class="success glass reveal"><h2>JazakAllah khair — we received your request!</h2><p>Our consultant will contact you shortly. For a faster reply, message us on WhatsApp.</p><a class="btn btn--wa btn--3d" href="<%= h.wa(s, 'Assalamu alaikum, I just sent a quote request on your website.') %>" target="_blank" rel="noopener">Open WhatsApp</a></div><% } %>
+    <% if (pkg) { %><p class="glass pkg-pick">Requesting: <b><%= pkg.title %></b> — <%= h.money(pkg.price) %></p><% } %>
+    <%- include('partials/quote-form', { formTitle: 'Your trip details', pkg, full: true }) %>
+  </div>
+  <div class="contact__cards">
+    <a class="ccard tilt" data-tilt href="<%= h.wa(s) %>" target="_blank" rel="noopener"><span class="ccard__ic ccard__ic--wa"><%- include('partials/icon', { n: 'wa' }) %></span><b>WhatsApp</b><small><%= s.phone %></small><span class="card__glare"></span></a>
+    <a class="ccard tilt" data-tilt href="<%= h.tel(s) %>"><span class="ccard__ic"><%- include('partials/icon', { n: 'phone' }) %></span><b>Call us</b><small><%= s.phone %></small><span class="card__glare"></span></a>
+    <% if (s.email) { %><a class="ccard tilt" data-tilt href="mailto:<%= s.email %>"><span class="ccard__ic"><%- include('partials/icon', { n: 'mail' }) %></span><b>Email</b><small><%= s.email %></small><span class="card__glare"></span></a><% } %>
+    <% if (s.instagram) { %><a class="ccard tilt" data-tilt href="<%= s.instagram %>" target="_blank" rel="noopener"><span class="ccard__ic ccard__ic--ig"><%- include('partials/icon', { n: 'ig' }) %></span><b>Instagram</b><small>@emanumrahtravel</small><span class="card__glare"></span></a><% } %>
+    <% if (s.facebook) { %><a class="ccard tilt" data-tilt href="<%= s.facebook %>" target="_blank" rel="noopener"><span class="ccard__ic ccard__ic--fb"><%- include('partials/icon', { n: 'fb' }) %></span><b>Facebook</b><small>/emanumrahtravel</small><span class="card__glare"></span></a><% } %>
+    <% if (s.google) { %><a class="ccard tilt" data-tilt href="<%= s.google %>" target="_blank" rel="noopener"><span class="ccard__ic ccard__ic--g"><%- include('partials/icon', { n: 'g' }) %></span><b>Google Business</b><small>Reviews &amp; location</small><span class="card__glare"></span></a><% } %>
+    <% if (s.trustpilot) { %><a class="ccard tilt" data-tilt href="<%= s.trustpilot %>" target="_blank" rel="noopener"><span class="ccard__ic ccard__ic--tp">★</span><b>Trustpilot</b><small>Read &amp; leave a review</small><span class="card__glare"></span></a><% } %>
+    <div class="ccard ccard--info"><span class="ccard__ic"><%- include('partials/icon', { n: 'clock' }) %></span><b><%= s.hours %></b><small><%= s.address %></small></div>
+  </div>
+</div></section>
+<% if (faqs.length) { %><section class="section section--ivory"><div class="wrap wrap--narrow"><%- include('partials/faq', { faqs }) %></div></section><% } %>
+<%- include('partials/footer') %>

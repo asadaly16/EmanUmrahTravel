@@ -1,0 +1,21 @@
+<% const pk = typeof pkg !== 'undefined' && pkg ? pkg : null; %>
+<form class="qform glass" method="post" action="/inquiry">
+  <% if (typeof formTitle !== 'undefined') { %><h3 class="qform__title"><%= formTitle %></h3><% } %>
+  <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <% if (pk) { %><input type="hidden" name="package" value="<%= pk.slug %>"><% } %>
+  <div class="qform__grid">
+    <label><span>Full name</span><input name="name" required autocomplete="name" placeholder="Your name"></label>
+    <label><span>Phone / WhatsApp</span><input name="phone" type="tel" required autocomplete="tel" placeholder="+1 ..."></label>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="you@email.com"></label>
+    <label><span>Departure city</span>
+      <select name="city"><% for (const c of cities) { %><option <%= pk && pk.city === c.slug ? 'selected' : '' %>><%= c.name %></option><% } %><option>Other</option></select>
+    </label>
+    <label><span>Travel month</span><input name="travelDate" type="month"></label>
+    <label><span>Travellers</span>
+      <div class="stepper"><button type="button" data-step="-1" aria-label="Fewer">−</button><input name="travelers" type="number" min="1" max="60" value="2"><button type="button" data-step="1" aria-label="More">+</button></div>
+    </label>
+  </div>
+  <% if (typeof full !== 'undefined' && full) { %><label class="full"><span>Message</span><textarea name="message" rows="4" placeholder="Hotel preference, nights in Makkah / Madinah, room type…"></textarea></label><% } %>
+  <button class="btn btn--gold btn--3d btn--block" type="submit">Request Price ✦</button>
+  <p class="qform__note">Prefer chatting? <a href="<%= h.wa(s, pk ? 'I want a quote for ' + pk.title : 'I want an Umrah quote') %>" target="_blank" rel="noopener">WhatsApp us →</a></p>
+</form>

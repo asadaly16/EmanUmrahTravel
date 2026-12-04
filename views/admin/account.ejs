@@ -1,0 +1,13 @@
+<%- include('_top', { title: 'Account' }) %>
+<% if (error) { %><div class="a-flash a-flash--err"><%= error %></div><% } %>
+<form method="post" action="/admin/account" class="a-form a-narrow">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <fieldset class="a-group"><legend>Change username / password</legend>
+  <div class="fld"><label>Username</label><input name="username" value="<%= user.username %>"></div>
+  <div class="fld"><label>New password (min 8 chars, leave empty to keep)</label><input type="password" name="password" autocomplete="new-password"></div>
+  <div class="fld"><label>Repeat new password</label><input type="password" name="password2" autocomplete="new-password"></div>
+  <div class="fld"><label>Current password *</label><input type="password" name="current" required autocomplete="current-password"></div>
+  </fieldset>
+  <button class="a-btn a-btn--gold">Update account</button>
+</form>
+<%- include('_bottom') %>

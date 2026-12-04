@@ -1,0 +1,9 @@
+node_modules/
+.vercel/
+.env*
+# local runtime data (contains your admin password hash)
+data/db.json
+data/db.json.tmp
+data/FIRST-LOGIN.txt
+public/uploads/*
+!public/uploads/.gitkeep

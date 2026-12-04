@@ -1,0 +1,24 @@
+{
+  "name": "emanumrahtravel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Eman Umrah Travel website with admin CMS",
+  "main": "lib/app.js",
+  "scripts": {
+    "start": "node local.js",
+    "dev": "node --watch local.js",
+    "seed": "node scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.7.4",
+    "cookie-session": "^2.1.1",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "multer": "^2.5.0"
+  }
+}

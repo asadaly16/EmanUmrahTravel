@@ -1,0 +1,10 @@
+<% if (faqs && faqs.length) { %>
+<div class="faq">
+  <% faqs.forEach((f, i) => { %>
+  <details class="faq__item reveal" <%= i === 0 ? 'open' : '' %>>
+    <summary><span><%= f.question %></span><i></i></summary>
+    <div class="faq__a"><%- f.answer %></div>
+  </details>
+  <% }) %>
+</div>
+<% } %>

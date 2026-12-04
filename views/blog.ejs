@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<section class="phero"><canvas class="stars-canvas" aria-hidden="true"></canvas><div class="wrap"><%- include('partials/crumbs', { crumbs: [['Home', '/'], ['Guides', '/blog']] }) %><h1>Umrah Guides &amp; Tips</h1><p class="phero__intro">Practical advice to prepare for your journey from Canada.</p></div></section>
+<section class="section"><div class="wrap posts">
+<% for (const p of posts) { %>
+  <a class="post-card tilt reveal" data-tilt href="/blog/<%= p.slug %>">
+    <div class="post-card__media"><% if (p.image) { %><img src="<%= p.image %>" alt="<%= p.title %>" loading="lazy"><% } else { %><%- include('partials/art', { variant: 'dome' }) %><% } %></div>
+    <div class="post-card__body"><small><%= p.date %></small><h2><%= p.title %></h2><p><%= p.excerpt %></p><span class="more">Read guide →</span></div>
+  </a>
+<% } %>
+</div></section>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

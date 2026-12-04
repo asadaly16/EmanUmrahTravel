@@ -1,0 +1,29 @@
+<%- include('_top', { title: 'Dashboard' }) %>
+<div class="a-cards">
+  <a class="a-stat" href="/admin/c/packages"><b><%= stats.published %></b><span>Published packages</span><small><%= stats.packages %> total</small></a>
+  <a class="a-stat" href="/admin/c/inquiries"><b><%= stats.inquiries %></b><span>Inquiries</span><small><%= newInquiries %> new</small></a>
+  <a class="a-stat" href="/admin/c/posts"><b><%= stats.posts %></b><span>Blog posts</span></a>
+  <a class="a-stat" href="/admin/c/testimonials"><b><%= stats.testimonials %></b><span>Testimonials</span></a>
+</div>
+<% if (stats.drafts.length) { %>
+<div class="a-panel a-warn"><h2>⚠️ <%= stats.drafts.length %> packages need attention</h2><p>These were imported as drafts because the price in your CSV looked wrong. Fix the price and set status to “published”.</p>
+<ul><% for (const d of stats.drafts) { %><li><a href="/admin/c/packages/<%= d.id %>"><%= d.title %></a> — <%= h.money(d.price) %></li><% } %></ul></div>
+<% } %>
+<% if (!stats.testimonials) { %><div class="a-panel"><h2>⭐ Add your real reviews</h2><p>The homepage review section links to your Trustpilot and Google profiles. Copy your best real reviews into <a href="/admin/c/testimonials/new">Testimonials</a> to show them on the site.</p></div><% } %>
+<div class="a-panel">
+  <h2>Latest inquiries</h2>
+  <% if (latest.length) { %>
+  <table class="a-table"><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Package</th><th>Status</th><th></th></tr></thead><tbody>
+  <% for (const i of latest) { %><tr><td><%= i.createdAt.slice(0, 16).replace('T', ' ') %></td><td><%= i.name %></td><td><a href="<%= h.wa({ whatsapp: i.phone }) %>" target="_blank">💬 <%= i.phone %></a></td><td><%= i.packageTitle %></td><td><span class="pill pill--<%= i.status %>"><%= i.status %></span></td><td><a href="/admin/c/inquiries/<%= i.id %>">Open</a></td></tr><% } %>
+  </tbody></table>
+  <% } else { %><p class="muted">No inquiries yet. Quote forms on the site will appear here.</p><% } %>
+</div>
+<div class="a-panel"><h2>🔎 SEO checklist</h2>
+<ol class="a-check">
+  <li>Set your real domain in <a href="/admin/settings">Settings → Site URL</a> (currently <code><%= s.siteUrl %></code>).</li>
+  <li>Add your site in <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a>, paste the verification code in Settings, then submit <code><%= s.siteUrl %>/sitemap.xml</code>.</li>
+  <li>Add the website link to your Google Business Profile, Instagram and Facebook bios.</li>
+  <li>Upload real photos for packages and hotels (Media library → copy URL, or upload in each package).</li>
+  <li>Write a guide every couple of weeks in Blog / Guides — long-tail searches like “Umrah from Calgary in December” bring traffic.</li>
+</ol></div>
+<%- include('_bottom') %>

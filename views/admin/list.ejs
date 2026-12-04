@@ -1,0 +1,25 @@
+<%- include('_top', { title: def.label }) %>
+<% if (def.help) { %><p class="a-help"><%= def.help %></p><% } %>
+<div class="a-toolbar">
+  <form method="get" class="a-search"><input name="q" value="<%= q %>" placeholder="Search <%= def.label.toLowerCase() %>…">
+    <% if (def.fields.some(f => f.name === 'status')) { %><select name="status" onchange="this.form.submit()"><option value="">All statuses</option><% for (const o of def.fields.find(f => f.name === 'status').options) { %><option <%= status === o ? 'selected' : '' %>><%= o %></option><% } %></select><% } %>
+    <button class="a-btn">Search</button></form>
+  <% if (!def.noCreate) { %><a class="a-btn a-btn--gold" href="/admin/c/<%= col %>/new">+ New <%= def.singular %></a><% } %>
+</div>
+<form method="post" action="/admin/c/<%= col %>/bulk" data-confirm="Apply this action to the selected items?">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="a-bulk"><select name="action"><option value="">Bulk action…</option><option value="published">Set published</option><option value="draft">Set draft</option><% if (col === 'packages') { %><option value="feature">Feature on homepage</option><option value="unfeature">Remove from homepage</option><% } %><option value="delete">Delete</option></select><button class="a-btn">Apply</button><span class="muted"><%= list.length %> items</span></div>
+  <div class="a-table-wrap">
+  <table class="a-table"><thead><tr><th><input type="checkbox" id="checkAll"></th>
+  <% for (const c of def.listColumns) { %><th><a href="?sort=<%= c %>&q=<%= q %>"><%= c %></a></th><% } %><th></th></tr></thead><tbody>
+  <% for (const r of list) { %><tr>
+    <td><input type="checkbox" name="ids" value="<%= r.id %>"></td>
+    <% def.listColumns.forEach((c, i) => { let v = r[c]; if (c === 'price') v = h.money(v); if (c === 'createdAt') v = String(v || '').slice(0, 16).replace('T', ' '); if (typeof v === 'boolean') v = v ? '✓' : ''; %>
+      <td><% if (i === 0) { %><a href="/admin/c/<%= col %>/<%= r.id %>"><b><%= v || '(untitled)' %></b></a><% if (r.featured) { %> <span title="Featured">⭐</span><% } %><% } else if (c === 'status') { %><span class="pill pill--<%= v %>"><%= v %></span><% } else { %><%= v %><% } %></td>
+    <% }) %>
+    <td class="a-row-actions"><a href="/admin/c/<%= col %>/<%= r.id %>">Edit</a><% if (!def.noCreate) { %> · <a href="/admin/c/<%= col %>/new?copy=<%= r.id %>">Duplicate</a><% } %><% if (col === 'packages' && r.slug) { %> · <a href="/packages/<%= r.slug %>" target="_blank">View ↗</a><% } %></td>
+  </tr><% } %>
+  </tbody></table>
+  </div>
+</form>
+<%- include('_bottom') %>

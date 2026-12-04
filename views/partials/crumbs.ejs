@@ -1,0 +1,1 @@
+<nav class="crumbs" aria-label="Breadcrumb"><ol><% crumbs.forEach(([n, u], i) => { %><li><% if (i < crumbs.length - 1) { %><a href="<%= u %>"><%= n %></a><% } else { %><span aria-current="page"><%= n %></span><% } %></li><% }) %></ol></nav>

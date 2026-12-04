@@ -1,0 +1,51 @@
+<%- include('partials/header') %>
+<section class="phero">
+  <canvas class="stars-canvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <%- include('partials/crumbs', { crumbs }) %>
+    <h1 class="reveal"><%= heading %></h1>
+    <% if (city && city.intro) { %><div class="phero__intro reveal"><%- city.intro %></div><% } else { %><p class="phero__intro reveal"><%= list.length %> packages found. All prices are per person in CAD and include flights, visa, hotels and transport unless stated.</p><% } %>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap listing">
+    <aside class="filters glass" aria-label="Filter packages">
+      <form method="get" action="<%= city ? '/umrah-packages/' + city.slug : '/umrah-packages' %>" id="filterForm">
+        <h2 class="filters__title">Filter packages</h2>
+        <label><span>Search</span><input name="q" value="<%= q.q || '' %>" placeholder="Hotel, month, city…"></label>
+        <% if (!city) { %>
+        <label><span>Departure city</span><select name="city" data-auto><option value="">All cities</option><% for (const c of cities) { %><option value="<%= c.slug %>" <%= q.city === c.slug ? 'selected' : '' %>><%= c.name %></option><% } %></select></label>
+        <% } %>
+        <fieldset><legend>Hotel category</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="stars" value="" data-auto <%= !q.stars ? 'checked' : '' %>><span>Any</span></label>
+            <% for (const st of f.stars) { %><label class="pill"><input type="radio" name="stars" value="<%= st %>" data-auto <%= q.stars === st ? 'checked' : '' %>><span><%= st %>★</span></label><% } %>
+          </div>
+        </fieldset>
+        <fieldset><legend>Package type</legend>
+          <div class="pills">
+            <label class="pill"><input type="radio" name="category" value="" data-auto <%= !q.category ? 'checked' : '' %>><span>All</span></label>
+            <% for (const c of f.categories) { %><label class="pill"><input type="radio" name="category" value="<%= c %>" data-auto <%= q.category === c ? 'checked' : '' %>><span><%= h.catLabel(c) %></span></label><% } %>
+          </div>
+        </fieldset>
+        <label><span>Duration</span><select name="nights" data-auto><option value="">Any length</option><% for (const n of f.nights) { %><option value="<%= n %>" <%= String(q.nights) === String(n) ? 'selected' : '' %>><%= n %> nights</option><% } %></select></label>
+        <label><span>Month</span><select name="month" data-auto><option value="">Any month</option><% for (const m of f.months) { %><option <%= q.month === m ? 'selected' : '' %>><%= m %></option><% } %></select></label>
+        <label><span>Max budget (CAD)</span><input type="range" name="max" min="900" max="6000" step="100" value="<%= q.max || 6000 %>" data-range><output><%= h.money(q.max || 6000) %></output></label>
+        <label><span>Sort by</span><select name="sort" data-auto><option value="">Price: low → high</option><option value="price-desc" <%= q.sort === 'price-desc' ? 'selected' : '' %>>Price: high → low</option><option value="nights" <%= q.sort === 'nights' ? 'selected' : '' %>>Duration</option></select></label>
+        <div class="filters__btns"><button class="btn btn--gold btn--3d btn--block">Apply</button><a class="link-reset" href="<%= city ? '/umrah-packages/' + city.slug : '/umrah-packages' %>">Reset filters</a></div>
+      </form>
+    </aside>
+    <div>
+      <div class="listing__bar"><b><%= list.length %></b> packages <% if (list.length) { %>· from <b><%= h.money(Math.min(...list.map(p => Number(p.price)))) %></b><% } %></div>
+      <% if (list.length) { %>
+      <div class="grid"><% for (const p of list) { %><%- include('partials/card', { p }) %><% } %></div>
+      <% } else { %>
+      <div class="empty glass"><h2>No packages match these filters</h2><p>Tell us what you need — we build custom packages every day.</p><a class="btn btn--gold btn--3d" href="<%= h.wa(s, 'I am looking for an Umrah package: ' + heading) %>" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+      <% } %>
+    </div>
+  </div>
+</section>
+<% if (faqs.length) { %><section class="section section--ivory"><div class="wrap wrap--narrow"><header class="sec-head"><h2>Questions about these packages</h2></header><%- include('partials/faq', { faqs }) %></div></section><% } %>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

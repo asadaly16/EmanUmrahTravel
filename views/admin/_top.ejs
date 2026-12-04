@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title><%= typeof title !== 'undefined' ? title + ' · ' : '' %>Admin · <%= s.siteName %></title>
+<link rel="icon" href="/img/favicon.svg"><link rel="stylesheet" href="/css/admin.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head><body>
+<div class="a-shell">
+<aside class="a-side" id="aside">
+  <a href="/admin" class="a-brand"><img src="<%= s.logo %>" alt=""><span>Admin</span></a>
+  <nav>
+    <a href="/admin" class="<%= path === '/' ? 'on' : '' %>">📊 Dashboard</a>
+    <% for (const [k, c] of Object.entries(collections)) { %>
+      <a href="/admin/c/<%= k %>" class="<%= path.startsWith('/c/' + k) ? 'on' : '' %>"><%= c.icon %> <%= c.label %><% if (k === 'inquiries' && newInquiries) { %><b class="badge"><%= newInquiries %></b><% } %></a>
+    <% } %>
+    <a href="/admin/media" class="<%= path.startsWith('/media') ? 'on' : '' %>">🖼️ Media library</a>
+    <a href="/admin/settings" class="<%= path.startsWith('/settings') ? 'on' : '' %>">⚙️ Site settings</a>
+    <a href="/admin/account" class="<%= path.startsWith('/account') ? 'on' : '' %>">🔐 Account</a>
+    <a href="/admin/backup">💾 Download backup</a>
+    <a href="/" target="_blank">🌐 View website ↗</a>
+  </nav>
+  <form method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="a-logout">Log out (<%= user.username %>)</button></form>
+</aside>
+<div class="a-main">
+  <header class="a-head"><button class="a-burger" onclick="document.getElementById('aside').classList.toggle('open')">☰</button><h1><%= typeof title !== 'undefined' ? title : 'Dashboard' %></h1></header>
+  <% if (flash) { %><div class="a-flash"><%= flash %></div><% } %>
+  <div class="a-content">

@@ -1,0 +1,8 @@
+<%- include('partials/header') %>
+<section class="phero"><canvas class="stars-canvas" aria-hidden="true"></canvas><div class="wrap wrap--narrow"><%- include('partials/crumbs', { crumbs: [['Home', '/'], ['Guides', '/blog'], [post.title, '/blog/' + post.slug]] }) %><h1><%= post.title %></h1><p class="phero__intro"><time datetime="<%= post.date %>"><%= post.date %></time></p></div></section>
+<article class="section"><div class="wrap wrap--narrow prose">
+  <% if (post.image) { %><img src="<%= post.image %>" alt="<%= post.title %>" class="prose__img"><% } %>
+  <%- post.body %>
+</div></article>
+<% if (packages.length) { %><section class="section section--ivory"><div class="wrap"><header class="sec-head"><h2>Ready to go? Popular packages</h2></header><div class="grid grid--3"><% for (const p of packages) { %><%- include('partials/card', { p }) %><% } %></div></div></section><% } %>
+<%- include('partials/footer') %>

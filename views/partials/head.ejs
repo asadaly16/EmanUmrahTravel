@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= seo.title %></title>
+<meta name="description" content="<%= seo.description %>">
+<% if (s.seoKeywords) { %><meta name="keywords" content="<%= s.seoKeywords %>"><% } %>
+<meta name="robots" content="<%= seo.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large' %>">
+<link rel="canonical" href="<%= seo.canonical %>">
+<meta property="og:type" content="<%= seo.type || 'website' %>">
+<meta property="og:site_name" content="<%= s.siteName %>">
+<meta property="og:title" content="<%= seo.title %>">
+<meta property="og:description" content="<%= seo.description %>">
+<meta property="og:url" content="<%= seo.canonical %>">
+<meta property="og:image" content="<%= (seo.image || '').startsWith('http') ? seo.image : s.siteUrl + (seo.image || s.logo) %>">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<%= seo.title %>">
+<meta name="twitter:description" content="<%= seo.description %>">
+<meta name="geo.region" content="CA-ON">
+<meta name="theme-color" content="#0b1f3a">
+<% if (s.googleVerification) { %><meta name="google-site-verification" content="<%= s.googleVerification %>"><% } %>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="<%= s.logo %>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=1">
+<% for (const ld of (seo.jsonld || [])) { if (ld) { %><script type="application/ld+json"><%- JSON.stringify(ld).replace(/</g, '\\u003c') %></script>
+<% } } %>
+<% if (s.gaId) { %><script async src="https://www.googletagmanager.com/gtag/js?id=<%= s.gaId %>"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','<%= s.gaId %>');</script><% } %>
+<%- s.headCode || '' %>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>

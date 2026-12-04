@@ -1,0 +1,14 @@
+<section class="cta">
+  <div class="wrap cta__box tilt" data-tilt>
+    <div class="cta__pattern" aria-hidden="true"></div>
+    <div class="cta__text">
+      <h2><%= s.ctaTitle %></h2>
+      <p><%= s.ctaText %></p>
+    </div>
+    <div class="cta__btns">
+      <a href="<%= h.wa(s, 'Assalamu alaikum, I want to plan my Umrah.') %>" class="btn btn--gold btn--3d btn--lg" target="_blank" rel="noopener"><%- include('icon', { n: 'wa' }) %> WhatsApp Us</a>
+      <a href="<%= h.tel(s) %>" class="btn btn--glass btn--3d btn--lg"><%- include('icon', { n: 'phone' }) %> <%= s.phone %></a>
+    </div>
+    <span class="card__glare"></span>
+  </div>
+</section>

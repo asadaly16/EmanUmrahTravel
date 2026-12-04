@@ -1,0 +1,54 @@
+</main>
+<footer class="footer">
+  <div class="footer__glow"></div>
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <div class="footer__logo"><img src="<%= s.logo %>" alt="<%= s.siteName %>" width="220" height="73" loading="lazy"></div>
+      <p><%= s.footerAbout %></p>
+      <div class="footer__social"><%- include('social') %></div>
+      <div class="review-btns">
+        <% if (s.trustpilot) { %><a class="rev rev--tp" href="<%= s.trustpilot %>" target="_blank" rel="noopener"><b>★</b> Trustpilot<small>Read & write reviews</small></a><% } %>
+        <% if (s.google) { %><a class="rev rev--g" href="<%= s.google %>" target="_blank" rel="noopener"><b>G</b> Google<small>Find us on Google</small></a><% } %>
+      </div>
+    </div>
+    <div>
+      <h3>Umrah Packages</h3>
+      <ul>
+        <li><a href="/umrah-packages?stars=3">3 Star Umrah Packages</a></li>
+        <li><a href="/umrah-packages?stars=4">4 Star Umrah Packages</a></li>
+        <li><a href="/umrah-packages?stars=5">5 Star Umrah Packages</a></li>
+        <li><a href="/umrah-packages?category=group">Group Umrah Tours</a></li>
+        <li><a href="/umrah-packages?category=ramadan">Ramadan Umrah</a></li>
+        <li><a href="/umrah-packages?month=December">December Umrah</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Departure Cities</h3>
+      <ul><% for (const c of cities) { %><li><a href="/umrah-packages/<%= c.slug %>">Umrah from <%= c.name %></a></li><% } %></ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul class="contact-list">
+        <li><a href="<%= h.wa(s) %>" target="_blank" rel="noopener"><%- include('icon', { n: 'wa' }) %> WhatsApp <%= s.phone %></a></li>
+        <li><a href="<%= h.tel(s) %>"><%- include('icon', { n: 'phone' }) %> Call <%= s.phone %></a></li>
+        <% if (s.email) { %><li><a href="mailto:<%= s.email %>"><%- include('icon', { n: 'mail' }) %> <%= s.email %></a></li><% } %>
+        <li><span><%- include('icon', { n: 'pin' }) %> <%= s.address %></span></li>
+        <li><span><%- include('icon', { n: 'clock' }) %> <%= s.hours %></span></li>
+      </ul>
+      <h3 class="mt">Company</h3>
+      <ul>
+        <% for (const p of footerPages) { %><li><a href="/<%= p.slug %>"><%= p.title %></a></li><% } %>
+        <li><a href="/blog">Umrah Guides</a></li>
+        <li><a href="/contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <p>© <%= h.year() %> <%= s.siteName %>. All rights reserved. <%= s.legalNote %></p>
+  </div>
+</footer>
+<a class="wa-float" href="<%= h.wa(s, 'Assalamu alaikum! I am interested in an Umrah package.') %>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><%- include('icon', { n: 'wa' }) %><span>Chat with us</span></a>
+<button class="to-top" aria-label="Back to top">↑</button>
+<script src="/js/main.js?v=1" defer></script>
+</body>
+</html>

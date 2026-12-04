@@ -1,0 +1,78 @@
+<%- include('partials/header') %>
+<% const variant = p.category === 'group' || p.category === 'holiday' ? 'group' : (p.stars === '4' ? 'dome' : 'kaaba'); %>
+<section class="phero phero--pkg">
+  <canvas class="stars-canvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <%- include('partials/crumbs', { crumbs }) %>
+    <% if (p.status !== 'published') { %><p class="draft-note">Draft — only visible to admins.</p><% } %>
+    <div class="pkg-hero">
+      <div>
+        <div class="chips"><span class="chip"><%= h.catLabel(p.category) %></span><% if (p.tier) { %><span class="chip chip--gold"><%= p.tier %></span><% } %><% if (p.stars) { %><span class="chip"><%= '★'.repeat(Number(p.stars)) %> Hotels</span><% } %></div>
+        <h1 class="reveal"><%= p.title %></h1>
+        <ul class="spec">
+          <% if (p.nights) { %><li><%- include('partials/icon', { n: 'moon' }) %><b><%= h.pkgDuration(p) %></b></li><% } %>
+          <% if (p.month) { %><li><%- include('partials/icon', { n: 'cal' }) %><b><%= p.month %></b></li><% } %>
+          <li><%- include('partials/icon', { n: 'plane' }) %><b><%= city ? 'From ' + city.name : 'From major Canadian airports' %></b></li>
+          <li><%- include('partials/icon', { n: 'check' }) %><b>Visa included</b></li>
+        </ul>
+      </div>
+      <div class="pkg-hero__media tilt" data-tilt>
+        <% if (p.image) { %><img src="<%= p.image %>" alt="<%= p.title %>" width="560" height="340"><% } else { %><%- include('partials/art', { variant }) %><% } %>
+        <span class="card__glare"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap pkg">
+    <div class="pkg__main">
+      <div class="prose reveal"><h2>Package overview</h2><%- p.description %></div>
+
+      <% if (p.makkahHotel || p.madinahHotel) { %>
+      <h2 class="reveal">Your hotels</h2>
+      <div class="hotels">
+        <% if (p.makkahHotel) { %><div class="hotel tilt reveal" data-tilt><%- include('partials/art', { variant: 'kaaba' }) %><div class="hotel__b"><small>Makkah<% if (p.makkahNights) { %> · <%= p.makkahNights %> nights<% } %></small><h3><%= p.makkahHotel %></h3><p><%= p.stars ? '★'.repeat(Number(p.stars)) : '' %> or similar</p></div><span class="card__glare"></span></div><% } %>
+        <% if (p.madinahHotel) { %><div class="hotel tilt reveal" data-tilt><%- include('partials/art', { variant: 'dome' }) %><div class="hotel__b"><small>Madinah<% if (p.madinahNights) { %> · <%= p.madinahNights %> nights<% } %></small><h3><%= p.madinahHotel %></h3><p><%= p.stars ? '★'.repeat(Number(p.stars)) : '' %> or similar</p></div><span class="card__glare"></span></div><% } %>
+      </div>
+      <% } %>
+
+      <div class="incl">
+        <div class="incl__col glass reveal"><h2>What's included</h2><ul class="ticks"><% for (const i of h.lines(p.inclusions)) { %><li><%- include('partials/icon', { n: 'check' }) %><%= i %></li><% } %></ul></div>
+        <% if (h.lines(p.exclusions).length) { %><div class="incl__col glass reveal"><h2>Not included</h2><ul class="ticks ticks--x"><% for (const i of h.lines(p.exclusions)) { %><li><%- include('partials/icon', { n: 'x' }) %><%= i %></li><% } %></ul></div><% } %>
+      </div>
+
+      <% if (h.lines(p.itinerary).length) { %>
+      <h2 class="reveal">What to expect</h2>
+      <ol class="steps"><% h.lines(p.itinerary).forEach((st, i) => { %><li class="reveal"><span><%= i + 1 %></span><p><%= st %></p></li><% }) %></ol>
+      <% } %>
+
+      <h2 class="reveal">Frequently asked questions</h2>
+      <%- include('partials/faq', { faqs }) %>
+    </div>
+
+    <aside class="pkg__side">
+      <div class="pricebox glass tilt" data-tilt>
+        <small>Starting from</small>
+        <% if (p.oldPrice) { %><s><%= h.money(p.oldPrice) %></s><% } %>
+        <div class="pricebox__p"><%= h.money(p.price) %></div>
+        <small><%= p.pricingNote || 'per person' %></small>
+        <a href="<%= h.wa(s, 'Assalamu alaikum, I want to book: ' + p.title + ' (' + h.money(p.price) + ') ' + s.siteUrl + h.pkgUrl(p)) %>" class="btn btn--wa btn--3d btn--block" target="_blank" rel="noopener"><%- include('partials/icon', { n: 'wa' }) %> Book on WhatsApp</a>
+        <a href="<%= h.tel(s) %>" class="btn btn--navy btn--3d btn--block"><%- include('partials/icon', { n: 'phone' }) %> Call <%= s.phone %></a>
+        <span class="card__glare"></span>
+      </div>
+      <%- include('partials/quote-form', { formTitle: 'Request this package', pkg: p }) %>
+    </aside>
+  </div>
+</section>
+
+<% if (related.length) { %>
+<section class="section section--ivory">
+  <div class="wrap">
+    <header class="sec-head sec-head--row"><div><span class="eyebrow">You may also like</span><h2>Similar packages</h2></div></header>
+    <div class="track"><% for (const r of related) { %><%- include('partials/card', { p: r }) %><% } %></div>
+  </div>
+</section>
+<% } %>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

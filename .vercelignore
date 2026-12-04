@@ -1,0 +1,4 @@
+data/db.json
+data/FIRST-LOGIN.txt
+public/uploads/*
+!public/uploads/.gitkeep

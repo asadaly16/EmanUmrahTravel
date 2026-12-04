@@ -1,0 +1,45 @@
+<%- include('_top', { title }) %>
+<p><a href="<%= back %>">← Back</a></p>
+<form method="post" action="<%= action %>" enctype="multipart/form-data" class="a-form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <% let lastGroup = null; for (const f of fields) { const v = rec[f.name]; const g = f.group || 'General'; if (g !== lastGroup) { if (lastGroup !== null) { %></fieldset><% } %><fieldset class="a-group"><legend><%= g %></legend><% lastGroup = g; } %>
+  <div class="fld fld--<%= f.type %>">
+    <% if (f.type === 'checkbox') { %>
+      <label class="a-check-row"><input type="checkbox" name="<%= f.name %>" <%= v ? 'checked' : '' %>> <%= f.label %></label>
+    <% } else { %>
+      <label for="f_<%= f.name %>"><%= f.label %><% if (f.required) { %> *<% } %></label>
+      <% if (f.type === 'textarea' || f.type === 'lines' || f.type === 'code') { %>
+        <textarea id="f_<%= f.name %>" name="<%= f.name %>" rows="<%= f.type === 'lines' ? 6 : 4 %>" class="<%= f.type === 'code' ? 'mono' : '' %>"><%= Array.isArray(v) ? v.join('\n') : (v ?? '') %></textarea>
+        <% if (f.name === 'seoDescription' || f.name === 'homeSeoDescription') { %><small data-count-for="<%= f.name %>"></small><% } %>
+      <% } else if (f.type === 'html') { %>
+        <div class="html-tools"><button type="button" data-wrap="<h2>|</h2>">H2</button><button type="button" data-wrap="<h3>|</h3>">H3</button><button type="button" data-wrap="<p>|</p>">¶</button><button type="button" data-wrap="<strong>|</strong>"><b>B</b></button><button type="button" data-wrap="<em>|</em>"><i>I</i></button><button type="button" data-wrap="<ul>\n<li>|</li>\n</ul>">• List</button><button type="button" data-wrap='<a href="https://">|</a>'>Link</button><button type="button" data-wrap='<img src="/uploads/" alt="|">'>Image</button></div>
+        <textarea id="f_<%= f.name %>" name="<%= f.name %>" rows="10" class="mono"><%= v ?? '' %></textarea>
+      <% } else if (f.type === 'select') { %>
+        <select id="f_<%= f.name %>" name="<%= f.name %>"><% for (const o of f.options) { %><option value="<%= o %>" <%= String(v ?? '') === o ? 'selected' : '' %>><%= o || '— none —' %></option><% } %></select>
+      <% } else if (f.type === 'ref') { const opts = h.sortBy(refData(f.ref), 'sort'); %>
+        <select id="f_<%= f.name %>" name="<%= f.name %>"><option value="">— All Canada / none —</option><% for (const o of opts) { %><option value="<%= o[f.refValue] %>" <%= v === o[f.refValue] ? 'selected' : '' %>><%= o[f.refLabel] %></option><% } %></select>
+      <% } else if (f.type === 'image') { %>
+        <div class="a-img">
+          <img id="pv_<%= f.name %>" src="<%= v || '' %>" alt="" <%= v ? '' : 'hidden' %>>
+          <div>
+            <input type="file" name="<%= f.name %>" accept="image/*" data-preview="pv_<%= f.name %>">
+            <input type="text" name="<%= f.name %>__url" value="<%= v || '' %>" placeholder="…or paste an image URL / path">
+            <% if (v) { %><label class="a-check-row"><input type="checkbox" name="<%= f.name %>__remove"> Remove image</label><% } %>
+          </div>
+        </div>
+      <% } else { %>
+        <input id="f_<%= f.name %>" name="<%= f.name %>" type="<%= f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : 'text' %>" <%= f.type === 'number' ? 'step=any' : '' %> value="<%= v ?? '' %>" <%= f.required ? 'required' : '' %>>
+        <% if (f.name === 'seoTitle' || f.name === 'homeSeoTitle') { %><small data-count-for="<%= f.name %>"></small><% } %>
+      <% } %>
+    <% } %>
+  </div>
+  <% } %></fieldset>
+  <div class="a-actions">
+    <button class="a-btn a-btn--gold">💾 Save</button>
+    <% if (typeof col !== 'undefined' && col === 'packages' && rec.slug) { %><a class="a-btn" href="/packages/<%= rec.slug %>" target="_blank">Preview ↗</a><% } %>
+  </div>
+</form>
+<% if (typeof col !== 'undefined' && rec.id) { %>
+<form method="post" action="/admin/c/<%= col %>/<%= rec.id %>/delete" data-confirm="Delete this item permanently?" class="a-del"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="a-btn a-btn--danger">🗑 Delete</button></form>
+<% } %>
+<%- include('_bottom') %>

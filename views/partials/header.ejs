@@ -1,0 +1,38 @@
+<%- include('head') %>
+<% if (s.announcement) { %><div class="announce"><div class="wrap"><span class="announce__dot"></span><%= s.announcement %> <a href="<%= h.wa(s, 'Assalamu alaikum, I want the latest Umrah prices.') %>" target="_blank" rel="noopener">WhatsApp now →</a></div></div><% } %>
+<div class="topbar">
+  <div class="wrap topbar__in">
+    <div class="topbar__l">
+      <a href="<%= h.tel(s) %>"><%- include('icon', { n: 'phone' }) %> <%= s.phone %></a>
+      <% if (s.email) { %><a href="mailto:<%= s.email %>"><%- include('icon', { n: 'mail' }) %> <%= s.email %></a><% } %>
+      <span class="hide-sm"><%- include('icon', { n: 'clock' }) %> <%= s.hours %></span>
+    </div>
+    <div class="topbar__r">
+      <% if (s.trustpilot) { %><a href="<%= s.trustpilot %>" target="_blank" rel="noopener" class="tp">★ Review us on Trustpilot</a><% } %>
+      <%- include('social') %>
+    </div>
+  </div>
+</div>
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="/" class="brand" aria-label="<%= s.siteName %> home"><img src="<%= s.logo %>" alt="<%= s.siteName %> logo" width="210" height="70"></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav id="menu" class="menu" aria-label="Main">
+      <ul>
+        <% for (const m of menu) { const active = m.url === path || (m.url !== '/' && path.startsWith(m.url.split('?')[0]) && !m.url.includes('?')); %>
+        <li class="<%= m.children.length ? 'has-sub' : '' %>">
+          <a href="<%= m.url %>" class="link3d <%= active ? 'active' : '' %>"><span data-text="<%= m.label %>"><%= m.label %></span></a>
+          <% if (m.children.length) { %>
+          <button class="sub-toggle" aria-label="Show <%= m.label %> submenu">▾</button>
+          <ul class="sub">
+            <% for (const c of m.children) { %><li><a href="<%= c.url %>"><%= c.label %></a></li><% } %>
+          </ul>
+          <% } %>
+        </li>
+        <% } %>
+      </ul>
+      <a href="/contact" class="btn btn--gold btn--3d nav__cta">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+<main id="main">

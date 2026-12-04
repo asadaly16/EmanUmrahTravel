@@ -1,0 +1,12 @@
+  </div>
+</div>
+</div>
+<script>
+document.querySelectorAll('[data-confirm]').forEach(f=>f.addEventListener('submit',e=>{if(!confirm(f.dataset.confirm))e.preventDefault()}));
+const all=document.getElementById('checkAll');if(all)all.addEventListener('change',()=>document.querySelectorAll('input[name=ids]').forEach(c=>c.checked=all.checked));
+document.querySelectorAll('input[type=file][data-preview]').forEach(i=>i.addEventListener('change',()=>{const f=i.files[0];if(f){const img=document.getElementById(i.dataset.preview);img.src=URL.createObjectURL(f);img.hidden=false}}));
+document.querySelectorAll('[data-count-for]').forEach(c=>{const el=document.getElementsByName(c.dataset.countFor)[0];const up=()=>c.textContent=el.value.length+' chars';el.addEventListener('input',up);up()});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied!'}));
+document.querySelectorAll('.html-tools button').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.fld').querySelector('textarea');const [o,c]=b.dataset.wrap.split('|');const s=t.selectionStart,e=t.selectionEnd;t.setRangeText(o+t.value.slice(s,e)+c,s,e,'end');t.focus()}));
+</script>
+</body></html>

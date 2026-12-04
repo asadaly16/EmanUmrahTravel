@@ -22,5 +22,6 @@
 </aside>
 <div class="a-main">
   <header class="a-head"><button class="a-burger" onclick="document.getElementById('aside').classList.toggle('open')">☰</button><h1><%= typeof title !== 'undefined' ? title : 'Dashboard' %></h1></header>
+  <% if (storageWarning) { %><div class="a-flash a-flash--err">⚠️ <%= storageWarning %></div><% } %>
   <% if (flash) { %><div class="a-flash"><%= flash %></div><% } %>
   <div class="a-content">

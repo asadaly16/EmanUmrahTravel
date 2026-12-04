@@ -17,21 +17,31 @@
   <div class="wrap nav__in">
     <a href="/" class="brand" aria-label="<%= s.siteName %> home"><img src="<%= s.logo %>" alt="<%= s.siteName %> logo" width="210" height="70"></a>
     <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <div class="menu-overlay" hidden></div>
     <nav id="menu" class="menu" aria-label="Main">
-      <ul>
+      <div class="menu__head">
+        <a href="/" class="menu__logo"><img src="<%= s.logo %>" alt="<%= s.siteName %>" width="150" height="50"></a>
+        <button class="menu__close" aria-label="Close menu">&times;</button>
+      </div>
+      <ul class="menu__list">
         <% for (const m of menu) { const active = m.url === path || (m.url !== '/' && path.startsWith(m.url.split('?')[0]) && !m.url.includes('?')); %>
         <li class="<%= m.children.length ? 'has-sub' : '' %>">
           <a href="<%= m.url %>" class="link3d <%= active ? 'active' : '' %>"><span data-text="<%= m.label %>"><%= m.label %></span></a>
           <% if (m.children.length) { %>
-          <button class="sub-toggle" aria-label="Show <%= m.label %> submenu">▾</button>
-          <ul class="sub">
+          <button class="sub-toggle" aria-label="Show <%= m.label %> submenu" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="sub-wrap"><ul class="sub">
             <% for (const c of m.children) { %><li><a href="<%= c.url %>"><%= c.label %></a></li><% } %>
-          </ul>
+          </ul></div>
           <% } %>
         </li>
         <% } %>
       </ul>
       <a href="/contact" class="btn btn--gold btn--3d nav__cta">Get a Quote</a>
+      <div class="menu__foot">
+        <a href="<%= h.wa(s, 'Assalamu alaikum! I am interested in an Umrah package.') %>" target="_blank" rel="noopener" class="btn btn--wa btn--3d btn--block"><%- include('icon', { n: 'wa' }) %> WhatsApp us</a>
+        <a href="<%= h.tel(s) %>" class="btn btn--navy btn--3d btn--block"><%- include('icon', { n: 'phone' }) %> <%= s.phone %></a>
+        <div class="menu__social"><%- include('social') %></div>
+      </div>
     </nav>
   </div>
 </header>

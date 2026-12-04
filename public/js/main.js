@@ -14,15 +14,40 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   top && top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 
-  // mobile menu
+  // mobile sidebar menu
   const burger = document.querySelector('.burger');
   const menu = document.getElementById('menu');
-  burger && burger.addEventListener('click', () => {
-    const open = menu.classList.toggle('open');
-    burger.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', open);
-  });
-  $$('.sub-toggle').forEach((b) => b.addEventListener('click', () => b.parentElement.classList.toggle('open')));
+  const overlay = document.querySelector('.menu-overlay');
+  const setMenu = (open) => {
+    if (!menu) return;
+    menu.classList.toggle('open', open);
+    burger && burger.classList.toggle('open', open);
+    burger && burger.setAttribute('aria-expanded', open);
+    document.body.classList.toggle('menu-lock', open);
+    if (overlay) {
+      if (open) { overlay.hidden = false; requestAnimationFrame(() => overlay.classList.add('show')); }
+      else { overlay.classList.toggle('show', false); setTimeout(() => { if (!menu.classList.contains('open')) overlay.hidden = true; }, 350); }
+    }
+  };
+  burger && burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  overlay && overlay.addEventListener('click', () => setMenu(false));
+  const closeBtn = document.querySelector('.menu__close');
+  closeBtn && closeBtn.addEventListener('click', () => setMenu(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  matchMedia('(min-width: 981px)').addEventListener('change', (e) => e.matches && setMenu(false));
+  menu && menu.addEventListener('click', (e) => { if (e.target.closest('a[href]')) setMenu(false); });
+  // accordion: one submenu open at a time
+  $$('.sub-toggle').forEach((b) => b.addEventListener('click', () => {
+    const li = b.parentElement;
+    const open = !li.classList.contains('open');
+    $$('.menu .has-sub.open').forEach((o) => {
+      if (o === li) return;
+      o.classList.toggle('open', false);
+      o.querySelector('.sub-toggle').setAttribute('aria-expanded', 'false');
+    });
+    li.classList.toggle('open', open);
+    b.setAttribute('aria-expanded', open);
+  }));
 
   // 3D tilt + glare
   if (fine && !reduce) {
